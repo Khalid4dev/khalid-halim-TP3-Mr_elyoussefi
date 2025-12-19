@@ -38,21 +38,25 @@ This project implements a microservices architecture with the following componen
 ## Services
 
 ### 1. **config-svc** (Config Server)
+
 - **Port**: 8888 (default)
 - **Purpose**: Centralized configuration management using Spring Cloud Config Server
 - **Dependencies**: config-repo
 
 ### 2. **discovery-svc** (Eureka Server)
+
 - **Port**: 8761 (default)
 - **Purpose**: Service registry and discovery using Netflix Eureka
 - **Dashboard**: http://localhost:8761
 
 ### 3. **gateway-svc** (API Gateway)
+
 - **Port**: 8080 (default)
 - **Purpose**: Single entry point for all microservices, routing and load balancing
 - **Technology**: Spring Cloud Gateway
 
 ### 4. **customer-svc** (Customer Service)
+
 - **Purpose**: Manages customer data and operations
 - **Features**:
   - Customer entity management
@@ -61,10 +65,12 @@ This project implements a microservices architecture with the following componen
   - Spring Data JPA repositories
 
 ### 5. **inventory-svc** (Inventory Service)
+
 - **Purpose**: Manages inventory and product data
 - **Features**: Business logic for inventory management
 
 ### 6. **config-repo** (Configuration Repository)
+
 - **Purpose**: Stores configuration files for all services
 - **Files**:
   - `application.properties` - Common configuration
@@ -81,6 +87,7 @@ This project implements a microservices architecture with the following componen
 ## Getting Started
 
 ### 1. Clone the Repository
+
 ```bash
 git clone <repository-url>
 cd tp
@@ -89,6 +96,7 @@ cd tp
 ### 2. Start Services in Order
 
 **Step 1: Start Config Server**
+
 ```bash
 cd config-svc
 ./gradlew bootRun
@@ -96,6 +104,7 @@ cd config-svc
 ```
 
 **Step 2: Start Discovery Service**
+
 ```bash
 cd discovery-svc
 ./gradlew bootRun
@@ -103,6 +112,7 @@ cd discovery-svc
 ```
 
 **Step 3: Start Business Services**
+
 ```bash
 # Terminal 1
 cd customer-svc
@@ -114,6 +124,7 @@ cd inventory-svc
 ```
 
 **Step 4: Start API Gateway**
+
 ```bash
 cd gateway-svc
 ./gradlew bootRun
@@ -128,6 +139,7 @@ cd gateway-svc
 ## Building the Project
 
 Build all services:
+
 ```bash
 # Build each service individually
 cd config-svc && ./gradlew build
@@ -142,6 +154,7 @@ cd ../inventory-svc && ./gradlew build
 Configuration files are stored in `config-repo/` and managed by the Config Server. Each service fetches its configuration from the Config Server on startup.
 
 To modify configuration:
+
 1. Edit the appropriate `.properties` file in `config-repo/`
 2. Restart the Config Server
 3. Restart the affected service or trigger a refresh
@@ -149,6 +162,7 @@ To modify configuration:
 ## API Endpoints
 
 ### Customer Service
+
 - `GET /customers` - Get all customers
 - `GET /customers/{id}` - Get customer by ID
 - `POST /customers` - Create new customer
@@ -156,6 +170,7 @@ To modify configuration:
 - `DELETE /customers/{id}` - Delete customer
 
 ### Inventory Service
+
 - (Add endpoints as implemented)
 
 ## Technology Stack
@@ -185,6 +200,7 @@ tp/
 ### Running Individual Services
 
 Each service can be run independently using Gradle:
+
 ```bash
 cd <service-name>
 ./gradlew bootRun
@@ -193,6 +209,7 @@ cd <service-name>
 ### Testing
 
 Run tests for a specific service:
+
 ```bash
 cd <service-name>
 ./gradlew test
@@ -201,15 +218,18 @@ cd <service-name>
 ## Troubleshooting
 
 ### Service Not Registering with Eureka
+
 - Ensure Discovery Service is running
 - Check `application.properties` for correct Eureka URL
 - Wait 30-60 seconds for registration
 
 ### Config Server Not Found
+
 - Verify Config Server is running on port 8888
 - Check `bootstrap.properties` or `application.properties` for config server URL
 
 ### Port Already in Use
+
 - Check if another service is using the port
 - Modify port in service configuration
 
